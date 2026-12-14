@@ -1,0 +1,95 @@
+.ub-studio-shell {
+  min-height: 100vh;
+  padding: 24px clamp(16px, 4vw, 54px) 48px;
+  color: #26362e;
+  background: linear-gradient(180deg, #f5f4ee 0%, #f7f7f3 100%);
+}
+.ub-studio-topbar { max-width: 1240px; margin: 0 auto 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ub-studio-back, .ub-studio-logout { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d9ded7; color: #34473b; background: #fff; padding: 10px 14px; border-radius: 12px; font: inherit; cursor: pointer; }
+.ub-studio-back:hover, .ub-studio-logout:hover { border-color: #9cad9e; background: #fbfcfa; }
+.ub-studio-brand { display: flex; align-items: center; gap: 10px; color: #274635; font-weight: 750; }
+.ub-studio-brand em { font-size: 12px; color: #7b897f; font-style: normal; font-weight: 600; border-left: 1px solid #d6ddd5; padding-left: 10px; margin-left: 3px; }
+.ub-studio-content { max-width: 1240px; margin: 0 auto; }
+.ub-studio-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 10px 0 24px; }
+.ub-studio-kicker { display: block; color: #8a7750; font-size: 10px; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; }
+.ub-studio-heading h1 { margin: 0; color: #253b2f; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+.ub-studio-heading p { margin: 10px 0 0; max-width: 680px; color: #758078; line-height: 1.6; }
+.ub-studio-admin-chip { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: #3d684e; background: #e9f2e9; border: 1px solid #d4e4d4; padding: 9px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.ub-studio-selector-card, .ub-studio-generator-card, .ub-studio-drafts-card { background: rgba(255,255,255,.92); border: 1px solid #e1e5df; border-radius: 19px; box-shadow: 0 10px 30px rgba(42,58,45,.045); padding: clamp(18px, 2.4vw, 27px); margin-bottom: 18px; }
+.ub-studio-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; color: #6d805f; }
+.ub-studio-card-heading h2 { margin: 0; color: #2a3e31; font-size: 20px; letter-spacing: -.02em; }
+.ub-studio-select-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 13px; margin-top: 20px; }
+.ub-studio-select-grid label, .ub-studio-batch-control label, .ub-studio-form label { display: flex; flex-direction: column; gap: 7px; color: #56665a; font-size: 12px; font-weight: 750; }
+.ub-studio-select-grid select, .ub-studio-batch-control select, .ub-studio-form input { min-height: 44px; border: 1px solid #dce2db; border-radius: 11px; padding: 0 12px; color: #273a2e; background: #fff; font: inherit; font-size: 14px; outline: none; }
+.ub-studio-select-grid select:focus, .ub-studio-batch-control select:focus, .ub-studio-form input:focus { border-color: #7d9b80; box-shadow: 0 0 0 3px rgba(94,133,98,.12); }
+.ub-studio-verse-preview { margin-top: 16px; border-radius: 12px; background: #f6f7f2; border: 1px solid #e7ebe3; padding: 14px 16px; color: #59675d; font-size: 14px; line-height: 1.7; }
+.ub-studio-verse-preview strong { display: block; color: #31543b; margin-bottom: 3px; }
+.ub-studio-verse-preview p { margin: 0; }
+.ub-studio-workspace { margin: 18px 0; }
+.ub-studio-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ub-studio-tabs button { border: 1px solid #dce3dc; background: #fff; color: #607064; border-radius: 12px; padding: 11px 16px; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.ub-studio-tabs button.active { color: #fff; background: #315b40; border-color: #315b40; box-shadow: 0 5px 14px rgba(49,91,64,.15); }
+.ub-studio-generator-card > p { max-width: 840px; color: #6c796f; line-height: 1.7; margin: 13px 0 20px; font-size: 14px; }
+.ub-studio-actions { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ub-studio-primary, .ub-studio-secondary { border: 0; border-radius: 12px; padding: 12px 17px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font: inherit; font-weight: 750; font-size: 13px; cursor: pointer; transition: .15s ease; }
+.ub-studio-primary { color: #fff; background: #315b40; box-shadow: 0 6px 16px rgba(49,91,64,.14); }
+.ub-studio-primary:hover:not(:disabled) { background: #254a33; transform: translateY(-1px); }
+.ub-studio-secondary { color: #315b40; background: #eaf1e9; border: 1px solid #d9e5d7; }
+.ub-studio-secondary:hover:not(:disabled) { background: #dfeadd; }
+.ub-studio-primary:disabled, .ub-studio-secondary:disabled { opacity: .5; cursor: not-allowed; }
+.ub-studio-batch-control { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.ub-studio-batch-control select { min-width: 130px; }
+.ub-studio-note { margin-top: 17px; display: flex; gap: 8px; align-items: center; color: #738078; font-size: 12px; }
+.ub-studio-note svg { color: #5a835e; flex: 0 0 auto; }
+.ub-studio-progress, .ub-studio-alert { display: flex; gap: 10px; align-items: center; border-radius: 12px; padding: 13px 15px; margin: 12px 0; font-size: 13px; line-height: 1.5; }
+.ub-studio-progress { color: #435e49; background: #eef4eb; border: 1px solid #dce8d9; }
+.ub-studio-alert.error { color: #934642; background: #fbefed; border: 1px solid #f0d6d2; }
+.ub-studio-alert.success { color: #346044; background: #edf5ed; border: 1px solid #d6e9d7; }
+.ub-spin { animation: ub-spin 1s linear infinite; }
+@keyframes ub-spin { to { transform: rotate(360deg); } }
+.ub-studio-empty { padding: 30px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; color: #89958c; }
+.ub-studio-empty strong { color: #526257; font-size: 14px; }
+.ub-studio-empty span { font-size: 12px; }
+.ub-studio-draft-list { display: flex; flex-direction: column; gap: 9px; margin-top: 17px; }
+.ub-studio-draft-item { display: flex; align-items: center; gap: 13px; border: 1px solid #e6eae4; background: #fbfcfa; padding: 12px; border-radius: 13px; }
+.ub-studio-draft-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: 0 0 auto; color: #4d7152; background: #edf3e9; }
+.ub-studio-draft-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.ub-studio-draft-copy strong { color: #2d4033; font-size: 13px; }
+.ub-studio-draft-copy span, .ub-studio-draft-copy small { color: #7c897f; font-size: 11px; }
+.ub-studio-draft-copy small { color: #9a8458; font-weight: 700; }
+.ub-studio-draft-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ub-studio-draft-actions button { border: 1px solid #cbdcc9; background: #eaf3e8; color: #376044; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.ub-studio-draft-actions button.archive { color: #7b7569; border-color: #e3e0d8; background: #f5f4f0; }
+.ub-studio-footer { color: #879189; font-size: 11px; line-height: 1.6; padding: 14px 2px; }
+.ub-studio-login-card { width: min(100%, 450px); margin: 8vh auto 0; padding: 35px; border: 1px solid #e1e6df; border-radius: 22px; background: #fff; box-shadow: 0 16px 50px rgba(37,58,42,.08); }
+.ub-studio-login-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; color: #3a6546; background: #edf4eb; margin-bottom: 20px; }
+.ub-studio-login-card h1 { color: #293f31; font-size: 28px; margin: 0 0 8px; }
+.ub-studio-login-card > p { color: #78847c; font-size: 13px; line-height: 1.6; margin: 0 0 22px; }
+.ub-studio-form { display: flex; flex-direction: column; gap: 14px; }
+.ub-studio-form input { width: 100%; box-sizing: border-box; }
+.ub-studio-form .ub-studio-primary { width: 100%; margin-top: 3px; }
+.ub-studio-login-card > small { display: block; margin-top: 17px; color: #8a958d; font-size: 11px; line-height: 1.6; }
+.ub-studio-loading { min-height: 65vh; display: flex; align-items: center; justify-content: center; gap: 12px; color: #59705f; }
+.reader-intro-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
+.reader-editorial-open { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d8e2d5; color: #355c40; background: #f4f8f1; border-radius: 11px; padding: 9px 13px; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
+.reader-editorial-open:hover { background: #e9f1e6; border-color: #bdcfba; }
+@media (max-width: 760px) {
+  .ub-studio-shell { padding: 15px 13px 32px; }
+  .ub-studio-topbar { flex-wrap: wrap; margin-bottom: 22px; }
+  .ub-studio-brand { order: -1; width: 100%; justify-content: center; }
+  .ub-studio-heading { align-items: flex-start; flex-direction: column; }
+  .ub-studio-select-grid { grid-template-columns: 1fr; }
+  .ub-studio-draft-item { align-items: flex-start; flex-wrap: wrap; }
+  .ub-studio-draft-actions { width: 100%; padding-left: 51px; }
+  .ub-studio-login-card { margin-top: 5vh; padding: 25px 20px; }
+  .reader-intro-actions { align-items: flex-start; }
+}
+.ub-studio-draft-preview { margin: 10px 0 2px; padding: 12px 14px; background: #f1f5ee; border-left: 3px solid #779876; border-radius: 0 9px 9px 0; color: #536257; font-size: 12px; line-height: 1.75; white-space: pre-wrap; max-height: 360px; overflow: auto; }
+.ub-studio-draft-actions button.preview { color: #47634d; border-color: #d9e1d5; background: #f7f8f4; }
+.reader-intro-actions .reader-catalog-status { margin-top: 0; }
+
+.ub-studio-cost-note { color: #79683f; background: #faf7ed; border: 1px solid #eee5c9; border-radius: 10px; padding: 9px 11px; }
+.reader-intro-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
+.reader-editorial-open { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d8e2d5; color: #355c40; background: #f4f8f1; border-radius: 11px; padding: 9px 13px; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
+.reader-editorial-open:hover { background: #e9f1e6; border-color: #bdcfba; }
+@media (max-width: 760px) { .reader-intro-actions { align-items: flex-start; } }

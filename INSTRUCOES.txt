@@ -1,0 +1,15 @@
+UNIVERSO BÍBLICO — LEITOR BÍBLICO v0.2
+
+Como aplicar:
+1. Feche o servidor Vite com Ctrl+C no terminal onde npm run dev está rodando.
+2. Extraia o conteúdo deste ZIP diretamente na pasta C:\Users\Monica\universo-biblico, aceitando substituir os arquivos src\App.tsx e src\styles.css.
+3. O ZIP adiciona src\components\BibleReader.tsx.
+4. NÃO substitua nem apague o arquivo .env.local.
+5. Confirme que src\lib\supabase.ts existe (ele já foi criado na etapa anterior).
+6. No PowerShell, execute:
+   cd "$env:USERPROFILE\universo-biblico"
+   npm run build
+   npm run dev
+7. Abra http://localhost:5173/ e clique em “Ler a Bíblia”.
+
+O leitor consulta bible_books e bible_verses no Supabase. Como ainda não foi carregada uma tradução autorizada, os capítulos mostram uma mensagem explicando que o texto está em preparação. Não há texto bíblico inventado neste pacote.

@@ -1,0 +1,40 @@
+UNIVERSO BÍBLICO — VERSÃO 0.4
+Estudo por versículo + Aplicações em sermão + Banco de temas bíblicos.
+
+IMPORTANTE: ESTA É UMA ATUALIZAÇÃO INCREMENTAL.
+Não substitui o projeto inteiro, não altera .env.local, .env.import.local, package.json, o importador ou os arquivos de conexão.
+Não reimporta nem modifica os 31.100 versículos já cadastrados.
+
+ETAPA 1 — CRIAR AS TABELAS E O CONTEÚDO INICIAL
+1. Abra o arquivo UNIVERSO-BIBLICO-ESTUDOS-SERMOES-TEMAS-v04.sql (entregue separadamente).
+2. No Supabase do projeto Universo Bíblico, abra SQL Editor > New query.
+3. Cole o arquivo inteiro e clique em Run.
+4. O script cria as tabelas de sermões e temas, ativa RLS e publica conteúdo original inicial para Gênesis 1:1.
+5. O script é incremental e usa chaves/condições para evitar inserir o mesmo conteúdo inicial novamente.
+
+ETAPA 2 — ATUALIZAR A INTERFACE
+1. Extraia universo-biblico-v04-interface.zip diretamente na pasta:
+   C:\Users\Monica\universo-biblico
+2. Aceite mesclar as pastas e substituir SOMENTE:
+   - src\components\BibleReader.tsx
+   - src\styles.css
+3. Não substitua nenhum outro arquivo.
+4. No PowerShell, execute:
+   cd "$env:USERPROFILE\universo-biblico"
+   npm run build
+5. Se a compilação terminar sem erros, atualize o navegador com Ctrl+F5.
+   Se o Vite já estiver rodando na porta 5173, não inicie outra instância.
+
+O QUE MUDA NA INTERFACE
+- A área de estudo de cada versículo passa a ter três abas: Estudo, Aplicações em sermão e Banco de temas.
+- A aba Estudo consulta study_entries e study_references.
+- A aba Aplicações em sermão consulta sermon_ideas, sermon_outline_points e sermon_idea_references.
+- A aba Banco de temas permite pesquisar bible_topics e abrir suas referências bíblicas.
+- O conteúdo só aparece ao público quando estiver com status 'published'.
+
+CONTEÚDO INICIAL
+O SQL publica um primeiro estudo original e três esboços originais de sermão relacionados a Gênesis 1:1, além de quatro temas bíblicos.
+Esse material é conteúdo autoral inicial do Universo Bíblico. Não é uma transcrição nem uma paráfrase dos comentários da Bíblia de Estudo Dake. A Dake permanece como referência editorial indicada pelo responsável do projeto; uso sistemático de seus comentários exige autorização dos titulares.
+
+SEGURANÇA
+O SQL não utiliza nem solicita a SUPABASE_SECRET_KEY. Não exponha chaves secretas no navegador ou em arquivos src.

@@ -1,0 +1,25 @@
+UNIVERSO BÍBLICO — ÁREA DE ESTUDO POR VERSÍCULO
+Atualização incremental para o projeto existente.
+
+ARQUIVOS INCLUÍDOS
+- src/components/BibleReader.tsx
+- src/styles.css
+
+COMO APLICAR
+1. Mantenha a pasta oficial: C:\Users\Monica\universo-biblico
+2. Extraia o ZIP diretamente nessa pasta.
+3. Aceite mesclar/sobrescrever somente os dois arquivos incluídos.
+4. NÃO substitua nem apague .env.local, .env.import.local, package.json ou qualquer arquivo do Supabase.
+5. No terminal do projeto, execute: npm run build
+6. Se a compilação terminar sem erros, atualize a página com Ctrl+F5. Se o servidor Vite não estiver rodando, execute npm run dev. Se já estiver rodando, não abra outra instância.
+
+O QUE ESTA ATUALIZAÇÃO FAZ
+- Permite selecionar qualquer versículo da leitura.
+- Abre a Área de Estudo do versículo selecionado.
+- Consulta public.study_entries e mostra apenas estudos com status='published'.
+- Consulta public.study_references para exibir referências cruzadas do estudo publicado.
+- Se ainda não existir estudo publicado, informa isso sem inventar conteúdo.
+- Atualiza a identificação da tradução Bíblia Livre 2018 e mostra a atribuição aos autores e a licença CC BY 3.0 Brasil.
+
+IMPORTANTE
+Nenhum comentário da Bíblia de Estudo Dake foi copiado ou incorporado. A área de estudo está preparada para receber conteúdo autoral, revisado e publicado, com fontes e direitos registrados adequadamente. Como a tabela study_entries já existe no banco inicial, esta atualização não exige alteração SQL.

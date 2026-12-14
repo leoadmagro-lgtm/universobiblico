@@ -1,0 +1,23 @@
+﻿# Segredos e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Builds
+dist/
+
+# Arquivos temporários
+.vite/
+*.tsbuildinfo
+*.log
+
+# Arquivos compactados e backups locais
+*.zip
+*.bak
+.DS_Store
+Thumbs.db
+
+supabase/.temp/

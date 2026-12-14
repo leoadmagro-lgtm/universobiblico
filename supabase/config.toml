@@ -1,0 +1,4 @@
+project_id = "universo-biblico"
+
+[functions.generate-editorial-content]
+verify_jwt = true

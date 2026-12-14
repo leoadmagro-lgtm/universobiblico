@@ -1,0 +1,79 @@
+UNIVERSO BÍBLICO — PAINEL EDITORIAL v0.7
+
+O QUE ESTA VERSÃO ADICIONA
+- Botão “Painel editorial” na tela do leitor bíblico.
+- Área protegida por login do Supabase Auth.
+- Permissão de administrador controlada pela tabela content_admins e pela função is_content_admin().
+- Seleção de livro, capítulo e versículo.
+- Geração de estudos profundos por versículo.
+- Geração dos três formatos de sermão: expositivo, textual e temático.
+- Geração de temas bíblicos relacionados.
+- Produção de estudos em pequenos lotes sequenciais (1, 3, 5 ou 10 versículos por ação).
+- Rascunhos privados até que o administrador aprove e publique.
+- Verificação das referências sugeridas contra os livros e os versículos cadastrados.
+- Chave da OpenAI armazenada somente nos segredos da Edge Function do Supabase; não é enviada ao navegador.
+
+ANTES DE COMEÇAR
+1. Faça uma cópia de segurança da pasta do projeto.
+2. Não feche o terminal que mantém o Vite em execução.
+3. Este pacote foi preparado para ser mesclado à versão que já possui src/components/BibleReader.tsx v0.6, src/lib/supabase.ts e src/styles.css.
+4. O pacote substitui BibleReader.tsx para adicionar o botão do painel e acrescenta ContentStudio.tsx, ContentStudio.css, a Edge Function, config.toml e este guia. Ele não substitui src/styles.css, .env.local, .env.import.local nem o package.json.
+
+PASSO 1 — INSTALAR OS ARQUIVOS
+1. Extraia o ZIP na pasta C:\Users\Monica\universo-biblico, mesclando as pastas.
+2. Quando o Windows perguntar se deseja substituir BibleReader.tsx, escolha substituir.
+3. Não substitua os arquivos .env.
+4. No segundo terminal do VS Code, execute npm run build. A compilação deve terminar sem erros.
+
+PASSO 2 — CRIAR O CONTROLE DE ADMINISTRADORES
+No Supabase do projeto Universo Bíblico > SQL Editor > New Query:
+1. Abra e execute SQL-01-CRIAR-ADMINISTRADORES-E-FUNCAO.sql.
+2. Aguarde Success.
+3. Abra e execute SQL-02-PERMISSOES-EDITORIAIS.sql.
+4. Aguarde Success.
+Esses comandos não apagam nem reimportam livros, versículos, estudos, sermões ou temas.
+
+PASSO 3 — CRIAR A CONTA DE ADMINISTRADOR
+1. No Supabase, entre em Authentication > Users.
+2. Clique em Add user e crie a conta que será usada somente para administrar o Universo Bíblico (e-mail e senha próprios).
+3. Depois, abra SQL-03-CADASTRAR-ADMINISTRADOR-MODELO.sql.
+4. Troque SUBSTITUA_PELO_SEU_EMAIL pelo e-mail exato criado no passo 2.
+5. Execute o SQL. O resultado de conferência deve mostrar a conta e active = true.
+Não coloque senha no SQL e não compartilhe senha aqui.
+
+PASSO 4 — CONFIGURAR A CHAVE DA OPENAI
+A geração utiliza a OpenAI API. A cobrança da API é separada de qualquer plano do ChatGPT e depende dos tokens consumidos.
+1. Crie uma chave de API no painel da OpenAI e confirme que a conta da API tem faturamento ativo.
+2. No Supabase do Universo Bíblico, abra a área Edge Function Secrets.
+3. Adicione o segredo OPENAI_API_KEY com a chave da OpenAI.
+4. Adicione também OPENAI_MODEL com o valor gpt-6.2-sol (opcional; esse é o modelo padrão do código).
+5. Salve os segredos. Nunca coloque a chave da OpenAI em .env.local, no React, no GitHub ou em mensagens.
+A função utiliza as variáveis de projeto do Supabase no ambiente da Edge Function e mantém a chave da OpenAI no servidor.
+
+PASSO 5 — PUBLICAR A EDGE FUNCTION
+A partir do segundo terminal do VS Code, execute:
+  powershell -ExecutionPolicy Bypass -File .\DEPLOY-PAINEL-EDITORIAL.ps1
+O script instala a CLI oficial do Supabase como dependência de desenvolvimento, solicita login no navegador, identifica o Project ID pela URL de .env.local, vincula a pasta e publica apenas generate-editorial-content.
+Durante supabase link, poderá ser solicitada a senha do banco Postgres criada quando o projeto foi aberto. É a senha do banco, não a chave da API.
+Se o script terminar com PUBLICAÇÃO CONCLUÍDA, a função foi enviada. Confirme também que OPENAI_API_KEY está cadastrada nos Edge Function Secrets.
+
+PASSO 6 — TESTAR
+1. No navegador, atualize com Ctrl+F5.
+2. No leitor bíblico, clique em Painel editorial.
+3. Entre com o e-mail e a senha criados no PASSO 3.
+4. Selecione Gênesis, capítulo 1, versículo 1.
+5. Gere primeiro um estudo individual. Confira o rascunho.
+6. Depois teste sermões e temas.
+7. Só clique em Publicar depois de revisar o material.
+
+COMO FUNCIONA A PRODUÇÃO EM LOTES
+- A opção “Gerar próximos estudos” processa sequencialmente 1, 3, 5 ou 10 versículos por ação.
+- Comece com 1 ou 3 para avaliar a profundidade e a precisão.
+- Cada versículo/sermão/tema gerado consome créditos da OpenAI API. Não gere grandes quantidades antes de acompanhar qualidade e custo.
+- O conteúdo fica como rascunho; não aparece para o público até ser publicado.
+- As referências sugeridas são verificadas contra a Bíblia cadastrada. Referências não localizadas são descartadas e avisadas ao administrador.
+
+OBSERVAÇÕES EDITORIAIS E DE DIREITOS
+- A geração se baseia no texto bíblico e no contexto fornecido à função. Não finge consultar a Bíblia de Estudo Dake, pois seus comentários não foram fornecidos nem licenciados para esta integração.
+- O conteúdo gerado é original e deve ser revisado biblicamente e editorialmente antes da publicação.
+- O painel é exclusivo para contas cadastradas na tabela content_admins. Não cadastre visitantes como administradores.
