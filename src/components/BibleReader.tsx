@@ -112,6 +112,15 @@ type BibleTopicReference = {
   relationship_note: string | null
 }
 
+type ReferenceSelection = {
+  bookId: string
+  chapter: number
+  verseStart: number | null
+  verseEnd: number | null
+  label: string
+  relationshipNote: string | null
+}
+
 type StudyTab = 'explanation' | 'sermons' | 'topics'
 type SermonTypeFilter = 'all' | 'expository' | 'textual' | 'thematic'
 
@@ -210,6 +219,10 @@ export default function BibleReader() {
   const [loadingStudy, setLoadingStudy] = useState(false)
   const [studyError, setStudyError] = useState('')
   const [referencesError, setReferencesError] = useState('')
+  const [selectedReference, setSelectedReference] = useState<ReferenceSelection | null>(null)
+  const [referenceVerses, setReferenceVerses] = useState<BibleVerse[]>([])
+  const [referenceLoading, setReferenceLoading] = useState(false)
+  const [referenceError, setReferenceError] = useState('')
 
   const [activeStudyTab, setActiveStudyTab] = useState<StudyTab>('explanation')
   const [sermonIdeas, setSermonIdeas] = useState<SermonIdea[]>([])
@@ -302,6 +315,55 @@ export default function BibleReader() {
       studyPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }, [selectedVerse?.id])
+
+  useEffect(() => {
+    if (!selectedReference) {
+      setReferenceVerses([])
+      setReferenceError('')
+      setReferenceLoading(false)
+      return
+    }
+
+    const reference = selectedReference
+    let active = true
+
+    async function loadReferenceVerses() {
+      setReferenceLoading(true)
+      setReferenceError('')
+      setReferenceVerses([])
+
+      let query = supabase
+        .from('bible_verses')
+        .select('id, version_code, chapter, verse_number, verse_text')
+        .eq('book_id', reference.bookId)
+        .eq('chapter', reference.chapter)
+        .eq('version_code', 'BLIVRE-2018')
+        .in('content_status', ['licensed', 'public_domain'])
+
+      if (reference.verseStart !== null && reference.verseEnd !== null) {
+        query = query
+          .gte('verse_number', reference.verseStart)
+          .lte('verse_number', reference.verseEnd)
+      } else if (reference.verseStart !== null) {
+        query = query.eq('verse_number', reference.verseStart)
+      } else if (reference.verseEnd !== null) {
+        query = query.lte('verse_number', reference.verseEnd)
+      }
+
+      const { data, error } = await query.order('verse_number', { ascending: true }).limit(250)
+      if (!active) return
+
+      if (error) {
+        setReferenceError(`Nao foi possivel carregar o texto desta referencia. (${error.message})`)
+      } else {
+        setReferenceVerses((data ?? []) as BibleVerse[])
+      }
+      setReferenceLoading(false)
+    }
+
+    void loadReferenceVerses()
+    return () => { active = false }
+  }, [selectedReference])
 
   useEffect(() => {
     if (!selectedVerse || !selectedBookId) {
@@ -551,6 +613,29 @@ export default function BibleReader() {
     return `${book.name} ${chapter}:${verseStart}${verseEnd !== verseStart ? `-${verseEnd}` : ''}`
   }
 
+  function openReference(
+    bookId: string,
+    chapter: number,
+    verseStart: number | null,
+    verseEnd: number | null,
+    relationshipNote: string | null,
+  ) {
+    const book = bookMap.get(bookId)
+    if (!book) return
+
+    let label = `${book.name} ${chapter}`
+    if (verseStart !== null) {
+      label += `:${verseStart}`
+      if (verseEnd !== null && verseEnd !== verseStart) label += `-${verseEnd}`
+    }
+
+    setSelectedReference({ bookId, chapter, verseStart, verseEnd, label, relationshipNote })
+  }
+
+  function closeReference() {
+    setSelectedReference(null)
+  }
+
   if (editorialOpen) {
     return (
       <ContentStudio
@@ -726,7 +811,7 @@ export default function BibleReader() {
                                   {studyReferences.map((reference) => {
                                     const label = formatReference(reference.target_book_id, reference.target_chapter, reference.target_verse_start, reference.target_verse_end, books)
                                     if (!label) return null
-                                    return <div className="reader-study-reference" key={reference.id}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</div>
+                                    return <button type="button" className="reader-study-reference reader-reference-link" key={reference.id} onClick={() => openReference(reference.target_book_id, reference.target_chapter, reference.target_verse_start, reference.target_verse_end, reference.relationship_note)}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</button>
                                   })}
                                 </div>
                               </div>
@@ -818,7 +903,7 @@ export default function BibleReader() {
                                             {references.map((reference) => {
                                               const label = formatReferenceFromIds(reference.target_book_id, reference.target_chapter, reference.target_verse_start, reference.target_verse_end)
                                               if (!label) return null
-                                              return <div className="reader-study-reference" key={reference.id}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</div>
+                                              return <button type="button" className="reader-study-reference reader-reference-link" key={reference.id} onClick={() => openReference(reference.target_book_id, reference.target_chapter, reference.target_verse_start, reference.target_verse_end, reference.relationship_note)}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</button>
                                             })}
                                           </div>
                                         </div>
@@ -881,7 +966,7 @@ export default function BibleReader() {
                                           {references.map((reference) => {
                                             const label = formatReferenceFromIds(reference.book_id, reference.chapter, reference.verse_start, reference.verse_end)
                                             if (!label) return null
-                                            return <div key={reference.id}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</div>
+                                            return <button type="button" className="reader-reference-link" key={reference.id} onClick={() => openReference(reference.book_id, reference.chapter, reference.verse_start, reference.verse_end, reference.relationship_note)}><strong>{label}</strong>{reference.relationship_note && <p>{reference.relationship_note}</p>}</button>
                                           })}
                                         </div>
                                       ) : <small>As referências deste tema ainda estão sendo organizadas.</small>}
@@ -1052,6 +1137,45 @@ export default function BibleReader() {
               <div className="reader-empty-state reader-no-book"><BookOpen size={30} /><strong>{loadingBooks ? 'Carregando a biblioteca...' : 'Nenhum livro disponível'}</strong><p>Quando o catálogo estiver disponível, os livros aparecerão aqui.</p></div>
             )}
           </div>
+        </div>
+      )}
+      {selectedReference && (
+        <div className="reader-reference-backdrop" onClick={closeReference}>
+          <aside
+            className="reader-reference-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Texto biblico: ${selectedReference.label}`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="reader-reference-header">
+              <div>
+                <span>TEXTO BIBLICO RELACIONADO</span>
+                <h3>{selectedReference.label}</h3>
+                {selectedReference.relationshipNote && <p>{selectedReference.relationshipNote}</p>}
+              </div>
+              <button type="button" className="reader-reference-close" onClick={closeReference} aria-label="Fechar referencia"><X size={20} /></button>
+            </header>
+            <div className="reader-reference-content">
+              {referenceLoading ? (
+                <div className="reader-reference-state"><LoaderCircle size={22} className="reader-reference-spinner" /><span>Carregando o texto biblico...</span></div>
+              ) : referenceError ? (
+                <div className="reader-reference-state reader-reference-error"><AlertCircle size={21} /><p>{referenceError}</p><button type="button" onClick={() => setSelectedReference((current) => current ? { ...current } : null)}>Tentar novamente</button></div>
+              ) : referenceVerses.length > 0 ? (
+                <div className="reader-reference-verses">
+                  {referenceVerses.map((verse) => (
+                    <article key={verse.id}>
+                      <strong>{verse.verse_number}</strong>
+                      <p>{verse.verse_text}</p>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="reader-reference-state"><BookOpen size={22} /><p>O texto desta referencia ainda nao esta disponivel nesta traducao.</p></div>
+              )}
+            </div>
+            <p className="reader-reference-source">Texto biblico: Biblia Livre 2018 (BLIVRE-2018).</p>
+          </aside>
         </div>
       )}
     </section>
